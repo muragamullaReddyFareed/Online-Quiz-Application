@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Challenge</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Firebase SDKs -->
+  <script type="module" src="firebase-init.js"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="p-4 flex items-center justify-center">
+
+  <div id="quiz-container" class="container w-full bg-gray-800 p-6 sm:p-10 rounded-xl shadow-2xl text-white">
+
+    <!-- Header: Timer & Score -->
+    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+      <div class="text-lg font-semibold flex items-center">
+        <i data-lucide="timer" class="w-5 h-5 mr-2 text-yellow-400"></i>
+        Time Left: <span id="time-left" class="ml-2 text-yellow-300">60</span>s
+      </div>
+      <div class="text-lg font-semibold flex items-center">
+        <i data-lucide="star" class="w-5 h-5 mr-2 text-green-400"></i>
+        Score: <span id="current-score" class="ml-2 text-green-300">0</span>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div id="content-area">
+
+      <!-- Start Screen -->
+      <div id="start-screen" class="text-center p-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-4 text-indigo-400">Quiz Challenge!</h1>
+        <p class="text-gray-300 mb-6 text-lg">Test your knowledge with 5 technical questions. You get 15 seconds per question. Good luck!</p>
+        <button id="start-button" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
+          Start Quiz
+        </button>
+        <div id="firebase-status" class="mt-6 text-sm text-gray-400">Initializing database...</div>
+      </div>
+
+      <!-- Quiz Display -->
+      <div id="quiz-display" class="hidden">
+        <p id="question-number" class="text-sm font-medium mb-3 text-indigo-300">Question 1 of 5</p>
+        <h2 id="question-text" class="text-xl sm:text-2xl font-bold mb-6 text-gray-100"></h2>
+
+        <!-- Options Grid -->
+        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"></div>
+
+        <!-- Feedback -->
+        <div id="feedback-area" class="min-h-8"></div>
+
+        <!-- Next Button -->
+        <div class="flex justify-end pt-4 border-t border-gray-700">
+          <button id="next-button" class="px-6 py-2 bg-gray-700 text-gray-400 font-semibold rounded-lg shadow-md transition duration-200 button-disabled" disabled>
+            Next Question
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div id="results-screen" class="hidden text-center p-8">
+        <h2 class="text-4xl font-extrabold mb-4 text-green-400">Quiz Complete!</h2>
+        <p class="text-2xl mb-4">Your Final Score: <span id="final-score" class="font-bold text-yellow-300"></span></p>
+        <p id="high-score-display" class="text-lg text-gray-300 mb-6"></p>
+
+        <button id="restart-button" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
+          Restart Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="user-id-display" class="mt-6 text-xs text-center text-gray-500 border-t border-gray-700 pt-4">
+      User ID: <span id="user-id-span">Loading...</span>
+    </div>
+  </div>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
